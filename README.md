@@ -8,6 +8,7 @@ Four implementations are developed:
 4. Two Processes / Two Threads Execution time is measured using Linux timing tools.
 
 Compilation
+
 Single Process
 gcc p2_v1_oghenedore.c -o p2_v1_oghenedore
 
