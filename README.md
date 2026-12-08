@@ -16,7 +16,6 @@ gcc p2_v2_oghenedore.c -o p2_v2_oghenedore
 
 Two Threads
 gcc p2_v3_oghenedore.c -o p2_v3_oghenedore -pthread
- 
+
 Two Processes and Two Threads
-Shell
 gcc p2_v4_oghenedore.c -o p2_v4_oghenedore -pthread
