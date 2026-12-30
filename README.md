@@ -1,14 +1,36 @@
-# Performance-Comparison-of-Processes-and-Threads
-This problem compares the performance of **processes and threads** when executing a computationally intensive task. The Fibonacci function (`fib(42)`) is used as the workload. Four implementation approaches are tested and their execution times are compared using real, user, and system timing metrics.
+# Process vs. Thread Performance Benchmark
 
-# Four implementations are developed: 
-1. Single Process / Single Thread
-2. Two Processes
-3. Single Process / Two Threads
-4. Two Processes / Two Threads Execution time is measured using Linux timing tools.
+A C benchmark comparing how different process and thread arrangements execute the same CPU-intensive Fibonacci workload (fib(42)). The experiment uses Linux timing metrics to study execution costs.
 
-# Compilation
-1. Single Process: gcc p2_v1_oghenedore.c -o p2_v1_oghenedore
-2. Two Processes: gcc p2_v2_oghenedore.c -o p2_v2_oghenedore
-3. Two Threads: gcc p2_v3_oghenedore.c -o p2_v3_oghenedore -pthread
-4. Two Processes and Two Threads: gcc p2_v4_oghenedore.c -o p2_v4_oghenedore -pthread
+## Variants
+
+| Variant | Arrangement |
+| --- | --- |
+| v1 | Single process, single thread |
+| v2 | Two processes |
+| v3 | Single process, two threads |
+| v4 | Two processes, two threads |
+
+## Build and compare
+
+Requires GCC and POSIX threads on Linux.
+
+```bash
+gcc p2_v1_oghenedore.c -o p2_v1_oghenedore
+gcc p2_v2_oghenedore.c -o p2_v2_oghenedore
+gcc p2_v3_oghenedore.c -o p2_v3_oghenedore -pthread
+gcc p2_v4_oghenedore.c -o p2_v4_oghenedore -pthread
+
+time ./p2_v1_oghenedore
+time ./p2_v2_oghenedore
+time ./p2_v3_oghenedore
+time ./p2_v4_oghenedore
+```
+
+Compare the real, user and system timing results. Performance depends on hardware and operating-system conditions.
+
+## Recorded results
+
+![Recorded timing results](timing%20result.png)
+
+[Read the benchmark summary](Summary.pdf).
