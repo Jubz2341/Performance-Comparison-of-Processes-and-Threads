@@ -10,23 +10,17 @@ return n;
 return fib(n - 1) + fib(n-2);
 }
 
-void process_task() {
-    for (i = 0; i < 3; i++) {
-        printf("Process %d, Fib(42) = %lld\n", getpid(), fib(42));
-    }
+void process_task(void) {
+    for (int i = 0; i < 3; i++)
+        printf("Process %d, Fib(42) = %lld\n", (int)getpid(), fib(42));
 }
 
-int main() {
-pid_t p1, p2 = fork();
-
-if (p1 == 0) {
+int main(void) {
+    pid_t child = fork();
+    if (child < 0) { perror("fork"); return 1; }
     process_task();
-    exit(0);
-} else{
-    if (p2 ==0) {
-    process_task();
-    wait(NULL);
-}
-
-return 0;
+    if (child == 0) return 0;
+    int status;
+    if (waitpid(child, &status, 0) < 0) { perror("waitpid"); return 1; }
+    return WIFEXITED(status) ? WEXITSTATUS(status) : 1;
 }
