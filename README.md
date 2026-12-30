@@ -34,3 +34,10 @@ Compare the real, user and system timing results. Performance depends on hardwar
 ![Recorded timing results](timing%20result.png)
 
 [Read the benchmark summary](Summary.pdf).
+
+
+## Demo screenshot
+
+Fibonacci computation across sequential, process, thread and hybrid execution variants.
+
+![Performance Comparison of Processes and Threads demo output](05-Performance-Comparison-of-Processes-and-Threads%281%29.png)
